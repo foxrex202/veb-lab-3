@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Контакти - Жива Сталь</title>
+</head>
+<body>
+    <header>
+        <h1>Жива Сталь (Real Steel)!</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="hugh_jackman.html">Біографія</a></li>
+                <li><a href="contact.html" class="active">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="forms-wrapper">
+            <section id="registration-form" class="form-container">
+                <h2>Реєстрація у Лізі Робо-Боксу</h2>
+                <form id="sign-up" class="styled-form">
+                    <fieldset>
+                        <legend>Дані пілота</legend>
+                        <label for="sign-up-name">Ім'я (пілот):</label>
+                        <input type="text" id="sign-up-name" name="name" required>
+                        <label for="sign-up-lastname">Прізвище (пілот):</label>
+                        <input type="text" id="sign-up-lastname" name="lastname" required>
+                        <label for="sign-up-email">Ел.почта:</label>
+                        <input type="email" id="sign-up-email" name="email" required>
+                        <label for="sign-up-phone">Номер телефону:</label>
+                        <input type="tel" id="sign-up-phone" name="phone">
+                        <label for="gender">Робот-клас:</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Оберіть клас</option>
+                            <option value="male">Легкий</option>
+                            <option value="female">Середній</option>
+                            <option value="other">Важкий</option>
+                        </select>
+                        <label for="birthdate">Дата реєстрації:</label>
+                        <input type="date" id="birthdate" name="birthdate" required>
+                    </fieldset>
+                    <button type="submit" class="submit-button">Зареєструватись у Лізі</button>
+                    <button type="reset" class="reset-button">Очистити</button>
+                </form>
+            </section>
+            
+            <div id="right-column">
+                <section id="login-form" class="form-container">
+                    <h2>Вхід для пілотів</h2>
+                    <form id="login" class="styled-form">
+                        <fieldset>
+                            <legend>Облікові дані</legend>
+                            <label for="login-username">Логін (або ID):</label>
+                            <input type="text" id="login-username" name="username" required>
+                            <label for="login-password">Пароль:</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </fieldset>
+                        <button type="submit" class="submit-button">Увійти</button>
+                        <button type="reset" class="reset-button">Очистити</button>
+                    </form>
+                </section>
+                
+                <section id="feedback-form" class="form-container">
+                    <h2>Зворотний зв'язок (Техпідтримка)</h2>
+                    
+                    <figure class="robot-float-left">
+                        <img src="img/robot_atom.webp" alt="Робот Атом" class="float-img">
+                        <figcaption><small>Атом-допомога</small></figcaption>
+                    </figure>
+                    
+                    <p>Наша служба технічної підтримки готова відповісти на всі ваші запитання щодо правил, реєстрації роботів чи будь-яких технічних проблем. Ми прагнемо забезпечити чесні та захоплюючі бої. Зв'яжіться з нами, якщо у вас є пропозиції щодо вдосконалення системи або скарги на суддівство. Ми перевіримо всі запити якомога швидше.</p>
+    
+                    <form id="feedback" class="styled-form">
+                        <fieldset>
+                            <legend>Повідомлення</legend>
+                            <label for="feedback-name">Ім'я:</label>
+                            <input type="text" id="feedback-name" name="name" required>
+                            <label for="feedback-email">Ел.почта:</label>
+                            <input type="email" id="feedback-email" name="email" required>
+                            <label for="theme">Тема повідомлення:</label>
+                            <select name="theme" id="theme" required>
+                                <option value="question">Питання щодо правил боксу</option>
+                                <option value="suggestion">Пропозиція щодо роботів</option>
+                                <option value="complaint">Скарга на суддівство</option>
+                                <option value="other">Інше</option>
+                            </select>
+                            <label for="message">Повідомлення:</label>
+                            <textarea id="message" name="message" rows="4" cols="50" required></textarea>
+                        </fieldset>
+                        <button type="submit" class="submit-button">Відправити</button>
+                        <button type="reset" class="reset-button">Очистити</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+        
+        <aside>
+            <p><strong>Контакти Ліги Робо-Боксу:</strong></p>
+            Телефон: +380 67 123 45 67 | Email: masamironuk76@gmail.com | <a href="#">Адреса: Стадіон "Зевс Арена", 12, Київ, Україна</a>
+        </aside>
+    </main>
+    <footer>
+        <img src="img/realsteel_poster.jpg" alt="Постер фільму Жива Сталь">
+        <small>© 2025 Мінісайт про фільм "Жива сталь"</small>
+    </footer>  
+</body>
+</html>

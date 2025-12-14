@@ -1,0 +1,461 @@
+/*
+ * style.css - Стилі для мінісайту "Жива Сталь"
+ * Оновлення: Адаптивний макет з використанням Flexbox та Grid.
+ */
+
+/* ------------------------------------ */
+/* 1. Базові та загальні стилі (Використання rem) */
+/* ------------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Базовий розмір шрифту для rem */
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #0a0a0a; /* Темний фон */
+    color: #f0f0f0; /* Світлий текст */
+    line-height: 1.6;
+}
+
+main {
+    padding: 1rem; /* Mobile-First: менший відступ */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+a {
+    color: #ff4d4d; /* Червоний акцент */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+a:hover {
+    color: #ff6666;
+    text-decoration: underline;
+}
+
+/* Адаптивні зображення (ЛР3, пункт 7) */
+figure img {
+    max-width: 100%; /* Гнучкі медіа */
+    height: auto;
+    display: block;
+}
+
+
+/* ------------------------------------ */
+/* 2. Header та Navigation (Flexbox 1) */
+/* ------------------------------------ */
+header {
+    background: #1a1a1a;
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 2px solid #ff4d4d;
+}
+
+header h1 {
+    color: #ff4d4d;
+    font-size: 2rem; /* Mobile-First: менший розмір */
+    margin-bottom: 0.5rem;
+}
+
+nav ul {
+    list-style: none;
+    /* Flexbox для горизонтального меню */
+    display: flex;
+    flex-wrap: wrap; /* Дозволяє переносити на новий рядок на малих екранах */
+    justify-content: center;
+    gap: 1rem; /* Зменшений gap для мобільних */
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+nav a:hover, nav a.active {
+    color: #ff4d4d;
+}
+
+/* ------------------------------------ */
+/* 3. Типографіка та Блоки контенту */
+/* ------------------------------------ */
+h2 {
+    color: #ff4d4d;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem; /* Mobile-First: менший розмір */
+}
+
+blockquote {
+    font-style: italic;
+    text-align: center;
+    margin: 2rem 0; /* Змінено для кращої адаптивності */
+    width: 100%; /* Змінено на 100% */
+    background: #1a1a1a;
+    padding: 1.5rem;
+    border-left: 5px solid #ff4d4d;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.2);
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 0.5rem;
+    color: #999;
+    font-size: 0.9em;
+}
+
+ul {
+    list-style: disc;
+    margin-left: 2rem;
+    padding: 0.5rem 0;
+}
+
+/* ------------------------------------ */
+/* 4. Зображення та Підписи */
+/* ------------------------------------ */
+figure {
+    text-align: center;
+    margin: 1.5rem auto;
+    max-width: 600px;
+}
+
+figure img:not(.float-img) { 
+    max-width: 100%; /* Зроблено адаптивним */
+    max-width: 400px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #ff4d4d55;
+    margin: 0 auto;
+}
+
+figcaption {
+    margin-top: 0.5rem;
+    color: #ccc;
+    font-size: 0.85em;
+}
+
+/* Стилі обтікання зображення текстом (для contact.html) */
+.float-img {
+    /* float: left; -- ВИДАЛЕНО! */
+    margin: 0 15px 15px 0; 
+    width: 100px; /* Зменшено для мобільного вигляду */
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #ff4d4d88;
+}
+
+.robot-float-left {
+    /* Використовуємо Flexbox для контейнера зображення та тексту на мобільних */
+    display: flex;
+    flex-direction: column; /* Зображення над текстом */
+    align-items: flex-start;
+}
+
+.robot-float-left img {
+    order: -1; /* Зображення нагорі */
+    margin-bottom: 0.5rem;
+}
+
+.robot-float-left figcaption {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+/* ------------------------------------ */
+/* 5. Таблиці */
+/* ------------------------------------ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    box-shadow: 0 4px 15px rgba(255, 77, 77, 0.1);
+    background-color: #1a1a1a;
+}
+/* ... (стилі таблиці без змін) ... */
+table caption {
+    margin-bottom: 0.5rem;
+    font-style: italic;
+    color: #ccc;
+}
+
+th {
+    background: #ff4d4d;
+    color: #fff;
+    padding: 1rem;
+    text-align: left;
+}
+
+td {
+    padding: 1rem;
+    text-align: left;
+    border: 1px solid #333;
+}
+
+tr:nth-child(even) {
+    background-color: #161616;
+}
+tr:hover {
+    background-color: #2a2a2a;
+}
+/* ------------------------------------ */
+/* 6. Стилі Форм (Grid Layout - Contact.html) (Grid 1) */
+/* ------------------------------------ */
+
+.forms-wrapper {
+    /* display: table; clear: both; -- ВИДАЛЕНО! */
+    display: grid;
+    /* Mobile-First: 1 колонка на мобільних */
+    grid-template-columns: 1fr; 
+    gap: 1rem;
+}
+
+/* Розташування форм в Grid */
+#registration-form {
+    /* float: left; max-width: 65%; width: 100%; margin-right: 1%; -- ВИДАЛЕНО! */
+    grid-column: 1 / 2;
+    grid-row: auto;
+}
+
+#right-column {
+    /* float: right; max-width: 33%; width: 100%; -- ВИДАЛЕНО! */
+    grid-column: 1 / 2;
+    grid-row: auto;
+    /* На мобільних форми Входу та Зворотного зв'язку мають йти одна за одною */
+    display: flex; 
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-container {
+    background: #1a1a1a;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(255, 77, 77, 0.3);
+    margin-top: 0; 
+    margin-bottom: 0;
+}
+
+/* Стилізовані форми (універсальні) */
+.styled-form input[type="text"],
+.styled-form input[type="email"],
+.styled-form input[type="password"],
+.styled-form input[type="tel"],
+.styled-form input[type="date"],
+.styled-form select,
+.styled-form textarea {
+    /* Використовуємо відносні одиниці */
+    width: 100%;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+    /* ... (решта стилів без змін) ... */
+    border-radius: 5px;
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Стилізація кнопок */
+.submit-button, .reset-button {
+    /* ... (стилі без змін) ... */
+    background: linear-gradient(135deg, #ff4d4d, #cc0000);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-right: 10px;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+/* ------------------------------------ */
+/* 7. Стилі для накладання зображень (Overlap) */
+/* ------------------------------------ */
+.overlap-box {
+    position: relative;
+    width: 200px; /* Зменшено для мобільних */
+    height: 200px;
+    margin: 3rem auto;
+}
+
+.overlap-box div {
+    position: absolute;
+    width: 100px; /* Зменшено для мобільних */
+    height: 100px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+    transition: 0.5s;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #f0f0f0;
+}
+
+.overlap-box .card1 { top: 0; left: 0; z-index: 3; background-image: url('img/robot_atom.webp'); }
+.overlap-box .card2 { top: 20px; left: 20px; z-index: 2; background-image: url('img/robot_midas.jpg'); }
+.overlap-box .card3 { top: 40px; left: 40px; z-index: 1; background-image: url('img/robot_zeus.jpg'); }
+
+.overlap-box div:hover {
+    transform: scale(1.1) rotate(2deg);
+    z-index: 4;
+    border-color: #ff4d4d;
+}
+
+/* ------------------------------------ */
+/* 8. Aside та Footer (Flexbox 2) */
+/* ------------------------------------ */
+aside {
+    text-align: center;
+    padding: 1.5rem;
+    background: #1a1a1a;
+    border-top: 2px solid #ff4d4d;
+    border-bottom: 2px solid #ff4d4d;
+    color: #aaa;
+    margin-top: 2rem;
+    clear: both; 
+}
+
+aside p strong {
+    color: #ff4d4d;
+}
+
+footer {
+    /* clear: both; -- ВИДАЛЕНО! */
+    padding: 1rem;
+    background: #1a1a1a;
+    border-top: 2px solid #333;
+    color: #aaa;
+    /* Flexbox для футера */
+    display: flex;
+    flex-direction: column; /* Mobile-First: елементи один під одним */
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+footer img {
+    /* display: block; margin: 10px auto; -- ВИДАЛЕНО! */
+    width: 80px; /* Зменшено для мобільних */
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    order: -1; /* Зображення нагорі */
+}
+
+/* ------------------------------------ */
+/* 9. Медіазапити (Breakpoints) */
+/* ------------------------------------ */
+
+/* Media Query 1: Tablet (min-width: 768px) */
+@media (min-width: 768px) {
+    
+    main {
+        padding: 2rem;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    /* Flexbox 1 - Navigation: більший відступ */
+    nav ul {
+        gap: 2rem;
+    }
+    
+    /* Grid 1 - Contact.html: двоколонковий макет для планшетів і десктопів */
+    .forms-wrapper {
+        grid-template-columns: 2fr 1fr; /* Ліва колонка ширша за праву */
+        gap: 2rem;
+    }
+    
+    /* Відновлення float-подібного макету для зображення у формі зворотного зв'язку */
+    .robot-float-left {
+        display: block;
+        margin-bottom: 1rem;
+        /* очистка флоату, якщо потрібно */
+        overflow: auto; 
+    }
+    
+    .robot-float-left img {
+        float: left;
+        order: initial;
+        width: 120px; 
+    }
+    
+    .robot-float-left figcaption {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    /* Flexbox 2 - Footer: горизонтальний макет */
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+    }
+
+    footer small {
+        margin-left: auto; /* Відсовує копірайт праворуч */
+    }
+
+    footer img {
+        width: 100px;
+        order: initial;
+    }
+    
+    /* Overlap Box - збільшення розмірів */
+    .overlap-box {
+        width: 300px;
+        height: 300px;
+    }
+
+    .overlap-box div {
+        width: 150px;
+        height: 150px;
+    }
+    .overlap-box .card2 { top: 30px; left: 30px; }
+    .overlap-box .card3 { top: 60px; left: 60px; }
+}
+
+/* Media Query 2: Desktop (min-width: 1024px) */
+@media (min-width: 1024px) {
+    
+    /* Збільшення відступів та шрифтів на великих екранах */
+    main {
+        padding: 3rem;
+    }
+    
+    header h1 {
+        font-size: 3rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+    
+    /* Grid 1 - Contact.html: коригуємо розподіл колонок */
+    .forms-wrapper {
+        grid-template-columns: 3fr 2fr;
+    }
+}
